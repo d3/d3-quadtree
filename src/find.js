@@ -2,6 +2,7 @@ import Quad from "./quad.js";
 
 export default function(x, y, radius) {
   var data,
+      radius2 = Infinity,
       x0 = this._x0,
       y0 = this._y0,
       x1,
@@ -20,7 +21,7 @@ export default function(x, y, radius) {
   else {
     x0 = x - radius, y0 = y - radius;
     x3 = x + radius, y3 = y + radius;
-    radius *= radius;
+    radius2 = radius * radius;
   }
 
   while (q = quads.pop()) {
@@ -56,13 +57,22 @@ export default function(x, y, radius) {
     else {
       var dx = x - +this._x.call(null, node.data),
           dy = y - +this._y.call(null, node.data),
-          d2 = dx * dx + dy * dy;
-      if (d2 < radius) {
-        var d = Math.sqrt(radius = d2);
-        x0 = x - d, y0 = y - d;
-        x3 = x + d, y3 = y + d;
-        data = node.data;
+          d2 = dx * dx + dy * dy,
+          d;
+
+      // Squared distances can overflow or lose precision below the normal range.
+      if (d2 === Infinity || d2 < 2 ** -1022) {
+        d = Math.hypot(dx, dy);
+        if (!(d < radius)) continue;
+      } else {
+        if (!(d2 < radius2)) continue;
+        d = Math.sqrt(d2);
       }
+      radius = d;
+      radius2 = d2;
+      x0 = x - d, y0 = y - d;
+      x3 = x + d, y3 = y + d;
+      data = node.data;
     }
   }
 
