@@ -17,6 +17,7 @@ export default function(x, y, radius) {
 
   if (node) quads.push(new Quad(node, x0, y0, x3, y3));
   if (radius == null) radius = Infinity;
+  else if (radius < 0) return;
   else {
     x0 = x - radius, y0 = y - radius;
     x3 = x + radius, y3 = y + radius;

@@ -29,3 +29,12 @@ it("quadtree.find(x, y, null) treats the given radius as Infinity", () => {
   assert.deepStrictEqual(q.find(20, 20, null), [0, 0]);
   assert.deepStrictEqual(q.find(20, 20, undefined), [0, 0]);
 });
+
+it("quadtree.find(x, y, radius) finds no point within a negative radius", () => {
+  const point = [0.5, 0.5];
+  const q = quadtree([point]);
+  assert.strictEqual(q.find(0.5, 0.5, -0.1), undefined);
+  q.add([0.51, 0.51]);
+  assert.strictEqual(q.find(0.5, 0.5, -0.1), undefined);
+  assert.strictEqual(q.find(0.5, 0.5, 0.1), point);
+});
