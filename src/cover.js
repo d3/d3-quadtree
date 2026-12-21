@@ -1,5 +1,5 @@
 export default function(x, y) {
-  if (isNaN(x = +x) || isNaN(y = +y)) return this; // ignore invalid points
+  if (!isFinite(x = +x) || !isFinite(y = +y)) return this; // ignore invalid points
 
   var x0 = this._x0,
       y0 = this._y0,

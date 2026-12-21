@@ -90,3 +90,13 @@ it("quadtree(iterable) adds points from an iterable", () => {
   const q = quadtree(new Set([[0.4, 0.4], [0, 0], [0.9, 0.9]]));
   assert.deepStrictEqual(q.root(), [[{data: [0, 0]},,, {data: [0.4, 0.4]}],,, {data: [0.9, 0.9]}]);
 });
+
+it("quadtree.addAll(data) ignores infinite coordinates when computing the extent and adding points", () => {
+  const q = quadtree().y(d => {
+    assert.notStrictEqual(d[0], -Infinity);
+    return d[1];
+  });
+  q.addAll([[-Infinity, 0], [1, 2], [0, -Infinity]]);
+  assert.deepStrictEqual(q.extent(), [[1, 2], [2, 3]]);
+  assert.deepStrictEqual(q.data(), [[1, 2]]);
+});

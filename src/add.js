@@ -5,7 +5,7 @@ export default function(d) {
 }
 
 function add(tree, x, y, d) {
-  if (isNaN(x) || isNaN(y)) return tree; // ignore invalid points
+  if (!isFinite(x) || !isFinite(y)) return tree; // ignore invalid points
 
   var parent,
       node = tree._root,
@@ -56,7 +56,7 @@ export function addAll(data) {
 
   // Compute the points and their extent.
   for (let i = 0, d, x, y; i < n; ++i) {
-    if (isNaN(x = +this._x.call(null, d = data[i])) || isNaN(y = +this._y.call(null, d))) {
+    if (!isFinite(x = +this._x.call(null, d = data[i])) || !isFinite(y = +this._y.call(null, d))) {
       xz[i] = NaN;
       continue;
     }
