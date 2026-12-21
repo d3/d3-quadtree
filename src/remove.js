@@ -57,6 +57,7 @@ export default function(d) {
 }
 
 export function removeAll(data) {
+  if (!Array.isArray(data)) data = Array.from(data);
   for (var i = 0, n = data.length; i < n; ++i) this.remove(data[i]);
   return this;
 }

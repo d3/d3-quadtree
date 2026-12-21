@@ -2,6 +2,17 @@ import assert from "node:assert";
 import {it} from "vitest";
 import {quadtree} from "d3-quadtree";
 
+it("quadtree.removeAll(data) removes points from an iterable and returns the quadtree", () => {
+  const a = [0, 0], b = [1, 1], c = [1, 1];
+  const points = new Set([a, b]);
+  const q = quadtree().addAll(points).add(c);
+  assert.strictEqual(q.removeAll(points), q);
+  assert.strictEqual(q.size(), 1);
+  assert.strictEqual(q.data()[0], c);
+  assert.strictEqual(q.removeAll([c].values()), q);
+  assert.strictEqual(q.size(), 0);
+});
+
 it("quadtree.remove(datum) removes a point and returns the quadtree", () => {
   const p0 = [1, 1];
   const q = quadtree().add(p0);
