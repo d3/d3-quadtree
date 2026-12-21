@@ -52,3 +52,10 @@ it("quadtree.add(datum) implicitly defines trivial bounds for the first point", 
   assert.deepStrictEqual(q.extent(), [[1, 2], [2, 3]]);
   assert.deepStrictEqual(q.root(), {data: [1, 2]});
 });
+
+it("quadtree.add(datum) ignores infinite coordinates", () => {
+  const q = quadtree();
+  assert.strictEqual(q.add([0, Infinity]).root(), undefined);
+  assert.strictEqual(q.extent(), undefined);
+  assert.deepStrictEqual(q.add([0, 0]).add([-Infinity, 1]).data(), [[0, 0]]);
+});

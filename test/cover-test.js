@@ -75,3 +75,9 @@ it("quadtree.cover(x, y) does not wrap the root node if it is undefined", () => 
 it("quadtree.cover() does not crash on huge values", () => {
   quadtree([[1e23, 0]]);
 });
+
+it("quadtree.cover(x, y) ignores infinite coordinates", () => {
+  const q = quadtree();
+  assert.strictEqual(q.cover(Infinity, 0).extent(), undefined);
+  assert.deepStrictEqual(q.cover(0, 0).cover(0, -Infinity).extent(), [[0, 0], [1, 1]]);
+});
