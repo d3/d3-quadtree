@@ -72,6 +72,12 @@ it("quadtree.cover(x, y) does not wrap the root node if it is undefined", () => 
   assert.strictEqual(q.copy().cover(-3, -3).root(), undefined);
 });
 
+it("quadtree.cover(x, y) starts with a square that contains large coordinates", () => {
+  const x = 2 ** 53;
+  assert.deepStrictEqual(quadtree().cover(x, 0).extent(), [[x, 0], [x + 2, 2]]);
+  assert.deepStrictEqual(quadtree().cover(0, x).extent(), [[0, x], [2, x + 2]]);
+});
+
 it("quadtree.cover() does not crash on huge values", () => {
   quadtree([[1e23, 0]]);
 });

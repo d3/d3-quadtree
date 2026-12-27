@@ -10,8 +10,18 @@ export default function(x, y) {
   // Integer extent are necessary so that if we later double the extent,
   // the existing quadrant boundaries don’t change due to floating point error!
   if (isNaN(x0)) {
-    x1 = (x0 = Math.floor(x)) + 1;
-    y1 = (y0 = Math.floor(y)) + 1;
+    x0 = Math.floor(x);
+    y0 = Math.floor(y);
+    const m = Math.max(Math.abs(x0), Math.abs(y0));
+    let size = 1;
+    if (m > Number.MAX_SAFE_INTEGER && isFinite(m)) {
+      // Align both axes to the spacing of the larger coordinate.
+      size = 2 ** (Math.min(1023, Math.floor(Math.log2(m))) - 52);
+      x0 = Math.floor(x0 / size) * size;
+      y0 = Math.floor(y0 / size) * size;
+    }
+    x1 = x0 + size;
+    y1 = y0 + size;
   }
 
   // Otherwise, double repeatedly to cover.
